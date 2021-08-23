@@ -2,7 +2,7 @@
 Now that the mesh is projected and the cut-polygon is created, I can start with the triangulation. I start by setting up the clipping, since the way to support one or even more holes, is to cut the mesh open by introducing two new edges that connect the x-most point of the cut polygon and a mutually visible point of the outer polygon.
 
 ## Implementation
-First, I create two lists, one doubly-linked list containing the vertices that make up the edges later used for the triangulation, and the second one contained the sorted vertices, which are passed back for the vertices of the mesh. I then get all inner polygons of the current outer polygon, since there could be holes in the mesh already. You would then work from right to left, starting with the inner polygon with the highest value for the x-coordinate. I also cache the vertex with the highest value for the x-coordinate so I can identify it later.
+First, I create two lists, one doubly-linked list containing the vertices that make up the edges later used for the triangulation, and the second one contained the sorted vertices, which are passed back for the vertices of the mesh. I add the vertices of the outer polygon first then get all inner polygons of the current outer polygon since there could be holes in the mesh already. You would then work from right to left, starting with the inner polygon with the highest value for the x-coordinate. I also cache the vertex with the highest value for the x-coordinate so I can identify it later.
 
 ![](https://github.com/RulesOfDelta/EarClipping/blob/main/pictures/earclipping_1.png)
 
@@ -13,7 +13,10 @@ The first step is to send a ray to the right and find all edges of the outer pol
 
 The next step is to compare the two vertices that make up the edge and select the one with the higher value for the x-coordinate as the mutually visible vertex. Nonetheless, this vertex is not necessarily mutually visible, since the outer polygon can still have edges made up of reflex vertices, that cut the direct line of sight. This case is shown below:
 
-Picture
+![](https://github.com/RulesOfDelta/EarClipping/blob/main/pictures/mutuallyVisible.png)
+> **Orange: Overlapping edge** <br>
+> **Green: Ray to the right** <br>
+> **Red: Not mutually visible line** <br>                                                                                                                
 
 To catch these cases, a triangle made up of the x-most point of the inner polygon, the intersection point with the edge, and the current mutually visible point is created and checked against all reflex vertices. If a vertex should lie within the triangle, then that point is taken as the new mutually visible vertex. If there should be multiple vertices in the triangle, the one with the smallest angle between the (x-most vertex - intersection point) and (x-most vertex - reflex vertex) is taken as the new mutually visible vertex.
 
