@@ -1,4 +1,4 @@
-## Introduction
+### Introduction
 These are all the sources I used to realize this project.
 
 > Ear Clipping: https://www.geometrictools.com/Documentation/TriangulationByEarClipping.pdf                                                                     
