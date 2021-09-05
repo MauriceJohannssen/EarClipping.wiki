@@ -1,5 +1,5 @@
 ### Project description
-My goal for this project was to create an environment, in which the player can actively destroy the environment in real-time with means of destruction like a hammer, weapon, etc. To realize this, I use mesh projection and "Ear Clipping" in order to re-triangulate the new mesh and support multiple holes.
+My goal for this project was to create an environment, which the player can actively destroy in real-time with means of destruction like a hammer, weapon, etc. To realize this, I use mesh projection and "Ear Clipping" in order to re-triangulate the new mesh and support multiple holes.
 
 "Ear Clipping" is a polygon triangulation algorithm based on the Two-Ears theorem, which says that every polygon that has more than 3 vertices has at least two ears.
 
